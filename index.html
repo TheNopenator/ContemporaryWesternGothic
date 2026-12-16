@@ -70,50 +70,77 @@
       color: #d6dde6;
     }
 
-    /* Sticky Section Jump Bar */
-    .section-nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.65rem 1.25rem;
-    }
-
-    .section-nav-inner {
-      max-width: 1020px;
-      margin: 0 auto;
-      display: flex;
-      gap: 1.15rem;
-      overflow-x: auto;
-      white-space: nowrap;
-      font-size: 0.85rem;
-    }
-
-    .section-nav a {
-      color: var(--gt-navy);
-      text-decoration: none;
-      font-weight: 600;
-      padding: 0.2rem 0;
-      border-bottom: 2px solid transparent;
-    }
-
-    .section-nav a:hover,
-    .section-nav a:focus-visible {
-      border-bottom-color: var(--gt-gold);
-      outline: none;
-    }
-
-    /* Main Article Container */
-    .article-shell {
-      max-width: var(--max-width);
+    /* Two-column desktop shell so the sidebar never overlaps article text */
+    .page-layout {
+      max-width: 1080px;
       margin: 2.25rem auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 780px) 240px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .article-shell {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
       background: var(--bg-surface);
       padding: clamp(1.5rem, 4vw, 3.25rem);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Sticky, lightweight TOC sidebar */
+    .sidebar {
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+      background-color: #ffffff;
+      border: 1px solid #e2dfd7;
+      border-top: 3px solid #b3a369;
+      border-radius: 6px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #003057;
+      margin: 0 0 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2dfd7;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #4a515b;
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      padding: 0.45rem 0 0.45rem 0.75rem;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sidebar a:hover,
+    .sidebar a:focus-visible {
+      color: #003057;
+      border-left-color: #b3a369;
+      background-color: #f7f6f2;
+      outline: none;
+    }
+
+    .sidebar a.active {
+      color: #003057;
+      font-weight: 600;
+      border-left-color: #003057;
+      background-color: #f7f6f2;
     }
 
     .breadcrumb {
@@ -138,18 +165,43 @@
       line-height: 1.3;
       color: var(--gt-navy);
       margin: 2.5rem 0 0.9rem;
-      scroll-margin-top: 3.5rem;
+      scroll-margin-top: 2rem;
     }
 
     p {
       margin: 0 0 1.2rem;
+      scroll-margin-top: 2.5rem;
     }
 
     em {
       font-style: italic;
     }
 
-    /* Figures & Media Placeholders */
+    /* In-Text Bracketed Citation Links */
+    .cite-link {
+      color: var(--gt-navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88em;
+      padding: 1px 3px;
+      border-radius: 3px;
+      scroll-margin-top: 3rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cite-link:hover,
+    .cite-link:focus-visible {
+      background-color: #ece8dc;
+      color: #001f3a;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    .cite-link:target {
+      background-color: #fdf8e7;
+    }
+
+    /* Figures & Media */
     figure {
       margin: 1.75rem 0;
       padding: 0.85rem;
@@ -167,23 +219,9 @@
       border-radius: 2px;
     }
 
-    .media-placeholder {
-      width: 100%;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #ece9e0;
-      border: 1px dashed #b5afa0;
-      color: var(--text-secondary);
-      padding: 1.5rem;
-      font-size: 0.9rem;
-    }
-
-    .media-placeholder strong {
-      color: var(--gt-navy);
-      margin-bottom: 0.35rem;
+    figure iframe {
+      max-width: 100%;
+      border-radius: 2px;
     }
 
     figcaption {
@@ -204,7 +242,7 @@
       margin: 0;
     }
 
-    /* References */
+    /* Numbered References */
     .references-list {
       list-style: none;
       padding: 0;
@@ -212,16 +250,51 @@
     }
 
     .references-list li {
-      padding-left: 2rem;
-      text-indent: -2rem;
-      margin-bottom: 0.95rem;
+      display: grid;
+      grid-template-columns: 2.3rem 1fr;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
       font-size: 0.95rem;
       overflow-wrap: anywhere;
+      scroll-margin-top: 2rem;
+      transition: background-color 0.35s ease;
+    }
+
+    .references-list li:target {
+      background-color: #fdf8e7;
+      box-shadow: -3px 0 0 var(--gt-gold);
+    }
+
+    .ref-num {
+      font-weight: 700;
+      color: var(--gt-navy);
+      font-variant-numeric: tabular-nums;
     }
 
     .references-list a {
       color: var(--gt-navy);
       text-decoration: underline;
+    }
+
+    .back-links {
+      margin-left: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .back-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .back-links a:hover,
+    .back-links a:focus-visible {
+      color: var(--gt-navy);
+      background-color: #ece8dc;
     }
 
     /* Footer */
@@ -241,6 +314,50 @@
       justify-content: space-between;
       gap: 1rem;
     }
+
+    /* Responsive collapse on tablets & phones */
+    @media (max-width: 960px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        margin-top: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        order: -1;
+        max-height: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.75rem;
+        padding: 0.9rem 1rem;
+      }
+
+      .sidebar-title {
+        width: 100%;
+        margin-bottom: 0.25rem;
+      }
+
+      .sidebar a {
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: 0.25rem 0.4rem;
+        font-size: 0.85rem;
+      }
+
+      .sidebar a.active {
+        border-left: none;
+        border-bottom-color: #003057;
+      }
+
+      .transcript-content {
+        max-height: 250px;
+        overflow-y: auto;
+        padding: 1rem;
+        border: 1px solid #ccc;
+        background-color: #f9f9f9;
+        margin-top: 0.5rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -253,8 +370,230 @@
     </div>
   </header>
 
-  <nav class="section-nav" aria-label="Page sections">
-    <div class="section-nav-inner">
+  <div class="page-layout">
+    <main class="article-shell">
+      <div class="breadcrumb">Home / Contemporary Western Gothic</div>
+      <h1 id="overview">Contemporary Western Gothic</h1>
+
+      <p>
+        Contemporary western gothic is a subgenre of the gothic that features typical frightening elements characteristic of the gothic within a modern-day context. Behind the dark symbols, unsettling atmospheres, and desolate settings, the contemporary gothic serves as a social critique, exploring topics such as mental health and oppression due to gender and race. By representing the more “mundane” horrors of the contemporary world, authors can use contemporary gothic literature as an instrument to overcome the taboo of certain societal conflicts often left unacknowledged.
+      </p>
+
+      <h2 id="contextualizing">Contextualizing the Contemporary Western Gothic</h2>
+      <p>
+        Gothic literature has been around for centuries, independently popping up across the globe due to the inevitable horrors present in the human world. Being such a ubiquitous genre, the gothic has even been referred to as a shape-shifter, continuously transforming to appeal to different audiences amid current social and cultural anxieties <a id="cite-1a" href="#ref-1" class="cite-link">[1]</a>. The gothic mode was first introduced into the US from popular gothic novels in Europe, which later inspired authors like Edgar Allen Poe to make “Americanizations” of earlier gothic texts <a id="cite-2" href="#ref-2" class="cite-link">[2]</a>. Following World War II, signifying the beginning of the contemporary era, the US has entered the post-industrial era that is dependent on the advancement of digital technologies, later leading to the advent of the internet. Now, in an atmosphere of rampant globalization and having information accessible instantaneously, society is able to easily convey injustices spurred by contemporary events, which is regularly reflected in gothic novels.
+      </p>
+
+      <h2 id="characteristics">Characteristics of Contemporary Gothic Works</h2>
+
+      <figure>
+        <img src="images/invisibleMan.avif" alt="Picture from the movie The Invisible Man (2020)." />
+        <figcaption>Picture from the movie <em>The Invisible Man</em> (2020).</figcaption>
+      </figure>
+
+      <p>
+        The most apparent example of a shift in the gothic genre is the reconstruction of what is deemed horror to an element that instead is sustained by an atmosphere of terror. Instead of recurring monsters, fear can be shown emerging gradually through setting choice and subtle foreshadowing rather than strictly graphic violence. This can be shown through “The Abuser in the Machine: The Invisible Man (2020) as Modern Gothic” by Emily Zarka where Gothic shifts towards a fear of “a permeating, invisible sense of dread”, showing how horror is created through emotions or a product of setting <a id="cite-3" href="#ref-3" class="cite-link">[3]</a>. This emphasis on internalized fear reflects ideas of contemporary western Gothic through the growing focus on psychological horror amid a growing awareness on mental health issues and personal experience being incorporated within the Gothic rather than external threats.
+      </p>
+
+      <p>
+        With the shift from external to internal fear, another characteristic of the Gothic is the use of violence as a reflection of guilt, trauma, and emotional disturbance. In Cormac McCarthy's <em>Blood Meridian</em> <a id="cite-4" href="#ref-4" class="cite-link">[4]</a>, extreme violence is shown throughout the book as a symbol for historical guilt of western expansion across the frontier. The normalized violence reflects the unresolved guilt of violence in the Frontier, which can be shown through Judge Holden where he praised violence by saying, “War is God.” This normalization of violence reflects contemporary western Gothic by demonstrating society's reflection of historical past, emerging from advancing technology that has made information easily accessible, by showing how the consequences of frontier expansion exhibit unresolved cultural guilt that continues to shape modern anxieties.
+      </p>
+
+      <div class="figure-grid">
+        <figure>
+          <img src="images/BloodMeridian.jpg" alt="Picture of the cover of Blood Meridian or The Evening Redness in the West by Cormac McCarthy." />
+          <figcaption>Cover of the book <em>Blood Meridian or The Evening Redness in the West</em> by Cormac McCarthy</figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/Frankenstein.jpg" alt="Picture of the cover of Frankenstein by Mary Shelley." />
+          <figcaption>Cover of <em>Frankenstein</em> by Mary Shelley (1818 Edition).</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        Rather than a literal monster within Gothic works, Contemporary Gothic uses the “monster” in the form of the embodiment of fear or trauma. In <em>The Invisible Man</em>, the monster is an abusive individual, which reflects how horror does not just come from an invisible figure, but rather shows the way abuse is ignored and is turned into an “invisible horror”. This is similarly linked with Mary Shelley's <em>Frankenstein</em> <a id="cite-5" href="#ref-5" class="cite-link">[5]</a>, where fear is within human behavior rather than the literal monster. This shift in contemporary Gothic of the idea of a “monster” compared to a physical monster, reflects fears through the landscape that is shaped by social issues where media and digital communication can bring attention to harm or abuse.
+      </p>
+
+      <p>
+        Contemporary Gothic does not only locate fear within individuals; it also tends to have society critiqued as a whole. For example, when looking into her analysis of <em>Lovecraft Country</em>, Colleen Tripp shows how Gothic literature shows how systems like patriarchy and colonialism can influence lives, which critiques society by showing how unsettling or threatening society can feel for marginalized groups <a id="cite-6" href="#ref-6" class="cite-link">[6]</a>. With more awareness surrounding these levels of inequalities from a historic perspective, information through continuous globalization illustrates how race, gender, and power have increasingly become sources of anxiety for many.
+      </p>
+
+      <figure>
+        <img src="images/LovecraftCountry.jpg" alt="Picture of the cover of Lovecraft Country by Matt Ruff." />
+        <figcaption>Cover of <em>Lovecraft Country</em> by Matt Ruff.</figcaption>
+      </figure>
+
+      <h2 id="social-critiques">The Gothic as a Means of Social Critiques</h2>
+
+      <p>
+        As noted, in recent years there has continued to be greater emphasis on advocacy for groups that have been either oppressed or marginalized and still face many challenges today. For example, movements such as “… the #MeToo movement following President Trump's first term helped produce a growing body of scholarship that critically examines how women are treated in 21st-century horror films and Gothic text.” Using social media, discussions between those with similar experiences and those who may not have known how common abuse against women was could occur. That is why genres, such as the contemporary Gothic, that often attempt to include a “horror” element have now opted to include these societal issues as their importance is now recognized.
+      </p>
+
+      <p>
+        For example, when looking at works such as <em>The Haunting of Hill House</em> <a id="cite-7a" href="#ref-7" class="cite-link">[7]</a>, the main plot points revolve heavily on how the stigma that surrounds mental health/illness can stunt personal growth and end tragically if not addressed. The Netflix Television series follows a character named Nell Crain and her siblings into their adult life after having experienced their own mother's psychotic episode and death inside their childhood home which they called Hill House. They all lead completely different lives, and this story delves into how they each chose to deal with their own traumas.
+      </p>
+
+      <figure>
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/Ce0RQq-rjPk"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+        <details>
+            <summary>Read Video Transcript</summary>
+            <div class="transcript-content">
+              <p><strong>[0:06]</strong> Now I want you two to get good rest. What if I have a bad dream? Well, I'm sure we can handle any dream you have.</p>
+              <p><strong>[0:14]</strong> What if I dream that you sent us away into the dark and we get hurt—really hurt?</p>
+              <p><strong>[0:21]</strong> And what if I'm so sad and scared of the dark out there that I put poison in me for years and years until my blood turns into poison and my heart breaks right in half and I can't feel anything happy?</p>
+              <p><strong>[0:47]</strong> I can't stand it anymore and I have to die, and time on a silver table—it's my job, I shut.</p>
+              <p><strong>[1:03]</strong> <em>[Music]</em></p>
+              <p><strong>[1:05]</strong> Mommy, would you wake us up from a dream like that?</p>
+
+              <h3>Chapter 2: Truth about Hill House</h3>
+              <p><strong>[1:16]</strong> That we're not like any other family—we're different because of where we grew up, Hill House.</p>
+              <p><strong>[1:35]</strong> Your mother, she was not crazy. Neither was your sister, neither is your brother, neither are you. It's that house.</p>
+              <p><strong>[2:05]</strong> <em>[Music]</em></p>
+              <p><strong>[2:07]</strong> You don't have to worry now, sweetie, that really bad dream. Of course I'd wake you.</p>
+              <p><strong>[2:17]</strong> <em>[Music]</em></p>
+            </div>
+        </details>
+        <figcaption>Clip from <em>The Haunting of Hill House</em> (Flanagan, 2018).</figcaption>
+      </figure>
+
+      <p>
+        In episode 5 of the miniseries, multiple scenes are shown of Nell experiencing night terrors, hallucinations, and at the very end, her death by suicide. Even though throughout the first few episodes Nell is believed to be taking a few steps forward from her traumas, as her therapist tells her, “[t]he problem is that you haven't confronted your past” <a id="cite-7b" href="#ref-7" class="cite-link">[7]</a> (00:39:59) and goes on to ask her “How can a house, just a collection of bricks, wood, and glass… have that much power over people?” <a id="cite-7c" href="#ref-7" class="cite-link">[7]</a> (00:40:17). Even though Nell claims throughout the series that she is “better” and is slowly coming to terms with the horrific events that happened in the old Hill House, it is still evident that she does not believe there is something wrong and does her best to ignore the battles in her mind.
+      </p>
+
+      <div class="figure-grid">
+        <figure>
+          <img src="images/OliviaCrain.png" alt="Picture of the mother, Olivia Crain, with her children at Hill House." />
+          <figcaption>The mother, Olivia Crain with her children at Hill House</figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/NellCrain.png" alt="Picture of Nell Crain on the verge of suicide after having gone back to Hill House." />
+          <figcaption>Nell Crain on the verge of suicide after having gone back to Hill House</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        By using Gothic techniques, contemporary Gothic works aim to emphasize the consequences of ignorance and willful oblivion of those who pretend there is no wrong around them or themselves.
+      </p>
+
+      <h2 id="evolution">Evolution of the Gothic Mode</h2>
+
+      <p>
+        Notably, contemporary Gothic works often portray the monster or villain as a manifestation of a psychological conflict, reflecting deeper, more abstract issues. This trend began in the early 20th century with the rise of slasher films and psycho-thrillers. While some cultures consider mental health issues to be taboo, Western society prioritizes mental well-being through diagnosis and treatment. This is due to a cultural emphasis on individuality and autonomy. Psychological welfare is viewed as essential for day-to-day functioning, personal success, and self-actualization <a id="cite-8" href="#ref-8" class="cite-link">[8]</a>. Over time, mental health portrayals have become less stigmatized and more sensitive to the complexities of lived experiences.
+      </p>
+
+      <figure>
+        <img src="images/JackTorrance.webp" alt="Picture of Jack Torrance from The Shining (1980)." />
+        <figcaption>Image of Jack Torrance from <em>The Shining</em> (1980)</figcaption>
+      </figure>
+
+      <p>
+        The role of mental illness in Gothic media began as a driving factor of evil. Stephen King's <em>The Shining</em> <a id="cite-9" href="#ref-9" class="cite-link">[9]</a> is a prime example of this phenomenon. This story follows Jack Torrance, a recovering alcoholic, as he is confronted with the supernatural forces of the Overlook hotel. The setting itself is meant to give rise to impending doom, as enclosed spaces like elevators and bedrooms, intended to cause claustrophobia, are prevalent in the film. In Dr. Muthukannan Arasumani and Dr. Sheeba A. Princess's analysis of <em>The Shining</em>, they break down Jack's descent into insanity as he resides in this hellish hotel <a id="cite-10" href="#ref-10" class="cite-link">[10]</a>. The availability of alcohol and frequent violence eventually drive Jack to a mental breakdown in which he attempts to murder his wife and son. The Gothic setting of the hotel and trauma of Jack's past serve as a catalyst that manifests evil.
+      </p>
+
+      <p>
+        Mike Flanagans's <em>The Haunting of Hill House</em> exemplifies the role of mental illness as the contemporary Gothic genre has progressed to the modern day. The ominous Hill House provides a recurring Gothic setting, closely tied to the formative years of the family's childhood. As Nell Craine navigates through life, she copes with severe depression resulting from her traumatic upbringing. This atmosphere of darkness sets the tone for the series and highlights the way in which past trauma continues to shape her perception of reality.
+      </p>
+
+      <p>
+        The Gothic has always provided a space for the discovery of new fears. Derek Joseph Janidlo II provided much insight into the association of fear with the Gothic in his thesis, “Known Fear and the Contemporary Gothic On-Screen” <a id="cite-11" href="#ref-11" class="cite-link">[11]</a>. As Western society continues to make strides in progressive media, the role of fear, both external and internal, has taken on a new meaning. Even as the setting shifts from a sinister castle to a menacing hotel, and the monster transforms from a power-hungry tyrant to the voices within one's own head, the Gothic framework continues to encourage reflection on darker human experiences.
+      </p>
+
+      <h2 id="hierarchies">Hierarchical Structures in Contemporary Western Gothic</h2>
+
+      <p>
+        From Bram Stoker's <em>Dracula</em> to more recent gothic works such as <em>Mexican Gothic</em> <a id="cite-12" href="#ref-12" class="cite-link">[12]</a> by Silvia Moreno-Garcia, the gothic mode has always had a fixation with the socioeconomic divides that define a society. Whether organized by race, gender, or class, the gothic often emphasizes societal disparities belonging to one or more of these categories. Even in the contemporary US, many authors have noted a prominent link between the gothic and race, resulting from the racial guilt spawning all the way from the Jim Crow Era <a id="cite-1b" href="#ref-1" class="cite-link">[1]</a>. Additionally, the system of capitalism has created a highly polarized society, separating communities based on a hierarchy dependent on wealth.
+      </p>
+
+      <div class="figure-grid">
+        <figure>
+          <img src="images/TheSecretHistory.jpg" alt="Picture of the cover of The Secret History by Donna Tartt (2003 edition)." />
+          <figcaption>Cover of <em>The Secret History</em> by Donna Tartt (2003 edition)</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        Donna Tartt's <em>The Secret History</em> <a id="cite-13" href="#ref-13" class="cite-link">[13]</a>, for example, cautions the reader about how social status can provide individuals with a false sense of entitlement, leading to potentially lethal consequences. In the novel, a group of wealthy university students accidentally kill a Vermont farmer while reenacting an ancient Greek bacchanal. After the murder, a member of the group, Bunny, begins blackmailing his friends, exploiting their guilt so that Bunny can compensate for his insecurities regarding his lower economic position. Overcome with paranoia from Bunny's pestering, the group leader, Henry, hatches a plan to kill Bunny. After suspicion of Bunny's murder falls on the group, the novel ends with Henry committing suicide so that his friends may avoid the legal repercussions of the murders.
+      </p>
+
+      <p>
+        While all surviving characters ultimately are free of all responsibility regarding the three murders, the overbearing atmosphere of paranoia and suspense in <em>The Secret History</em> are characteristic elements of the contemporary gothic mode. From the group's lack of remorse towards a lowly farmer's murder, to Bunny's envy and overabundant financial greed, and finally Henry's decision to die instead of face legal ramifications, this novel consistently displays the destructive consequences of a world organized hierarchically by financial prowess. While this novel predominantly highlights a society stratified by economic differences, most gothic texts often include communities dictated by combinations of these trivial characteristics such as race, culture, and gender as well. In this sense, gothic novels serve as a reflection into our own world, exposing how social stratification from resulting political and social systems can breed violence, paranoia, and greed.
+      </p>
+
+      <h2 id="summary">Summary</h2>
+
+      <p>
+        With contemporary Gothic media, continuous change and adaptability to new social ideals and norms have allowed for growth within the genre and the introduction of new defining characteristics. Monsters are no longer exclusively external, and by using new fears as the monsters themselves, it allows the audience to better understand the themes behind contemporary Gothic works to grasp the reality people face. Symbolism through haunted settings, supernatural elements, and non-living objects can help with visualizing societal/cultural pressures, harmful societal structures like patriarchy, and stigmatism that still surround certain topics. By recognizing that the “monsters” seen in contemporary Gothic works represent social anxieties, it can become an empowering tool for many marginalized groups and provide a platform for a wide variety of expression.
+      </p>
+
+      <h2 id="references">References</h2>
+      <ol class="references-list">
+        <li id="ref-1">
+          <span class="ref-num">[1]</span>
+          <span>Edwards, J. D. (2017). Contemporary American Gothic. In <em>The Cambridge Companion to American Gothic</em>. Cambridge University Press (pp. 71–82). <a href="https://doi.org/10.1017/9781316337998.006" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/9781316337998.006</a> <span class="back-links"><a href="#cite-1a" aria-label="Back to first citation">&uarr;1</a> <a href="#cite-1b" aria-label="Back to second citation">&uarr;2</a></span></span>
+        </li>
+        <li id="ref-2">
+          <span class="ref-num">[2]</span>
+          <span>Hogle, J. E. (2013). The progress of theory and the study of the American gothic. In C. L. Crow (Ed.), <em>A companion to American gothic</em> (pp. 27–43). John Wiley &amp; Sons. <span class="back-links"><a href="#cite-2" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-3">
+          <span class="ref-num">[3]</span>
+          <span>Zarka, E. (2024). The abuser in the machine: <em>The Invisible Man</em> (2020) as modern Gothic horror. <em>Humanities</em>, 13(6), 174. <a href="https://doi.org/10.3390/h13060174" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/h13060174</a> <span class="back-links"><a href="#cite-3" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-4">
+          <span class="ref-num">[4]</span>
+          <span>McCarthy, C. (1992). <em>Blood meridian, or the evening redness in the West</em>. Vintage International. <span class="back-links"><a href="#cite-4" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-5">
+          <span class="ref-num">[5]</span>
+          <span>Shelley, M. (2012). <em>Frankenstein</em> (J. P. Hunter, Ed.; 2nd Norton critical ed.). W.W. Norton. <span class="back-links"><a href="#cite-5" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-6">
+          <span class="ref-num">[6]</span>
+          <span>Tripp, C. (2025). “If I ain't a man anymore, how's that different from just being dead?”: The postfeminist Gothic in <em>Lovecraft Country</em>. <em>Humanities</em>, 14(3), 48. <a href="https://doi.org/10.3390/h14030048" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/h14030048</a> <span class="back-links"><a href="#cite-6" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-7">
+          <span class="ref-num">[7]</span>
+          <span>Flanagan, M. (Executive Producer). (2018). <em>The Haunting of Hill House</em> [TV series]. Netflix. <span class="back-links"><a href="#cite-7a" aria-label="Back to first citation">&uarr;1</a> <a href="#cite-7b" aria-label="Back to second citation">&uarr;2</a> <a href="#cite-7c" aria-label="Back to third citation">&uarr;3</a></span></span>
+        </li>
+        <li id="ref-8">
+          <span class="ref-num">[8]</span>
+          <span>Abramov, D. M., &amp; Peixoto, P. C. (2022). Does contemporary Western culture play a role in mental disorders? <em>Frontiers in Psychiatry</em>, 13, 978860. <a href="https://doi.org/10.3389/fpsyt.2022.978860" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fpsyt.2022.978860</a> <span class="back-links"><a href="#cite-8" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-9">
+          <span class="ref-num">[9]</span>
+          <span>King, S. (1977). <em>The Shining</em>. Doubleday. <span class="back-links"><a href="#cite-9" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-10">
+          <span class="ref-num">[10]</span>
+          <span>Arasumani M., &amp; Princess S. A. (2021). Psychological trauma in Stephen King's Novel <em>The Shining</em>: A study. <em>Journal of Language and Linguistic Studies</em>, 17(1), 675–679. <a href="https://www.jlls.org/index.php/jlls" target="_blank" rel="noopener noreferrer">https://www.jlls.org/index.php/jlls</a> <span class="back-links"><a href="#cite-10" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-11">
+          <span class="ref-num">[11]</span>
+          <span>Janidlo, D. J., II. (2025). <em>Known Fear and the Contemporary Gothic On-Screen</em> [Master's thesis, Texas A&amp;M University]. <span class="back-links"><a href="#cite-11" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-12">
+          <span class="ref-num">[12]</span>
+          <span>Moreno-Garcia, S. (2020). <em>Mexican Gothic</em>. Del Rey. <span class="back-links"><a href="#cite-12" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+        <li id="ref-13">
+          <span class="ref-num">[13]</span>
+          <span>Tartt, D. (2004). <em>The secret history</em> (2nd ed.). Vintage Contemporaries. (Original work published 1992). <span class="back-links"><a href="#cite-13" aria-label="Back to citation">&uarr;</a></span></span>
+        </li>
+      </ol>
+    </main>
+
+    <aside class="sidebar" aria-label="On this page">
+      <div class="sidebar-title">On This Page</div>
       <a href="#overview">Overview</a>
       <a href="#contextualizing">Contextualizing</a>
       <a href="#characteristics">Characteristics</a>
@@ -263,173 +602,8 @@
       <a href="#hierarchies">Hierarchical Structures</a>
       <a href="#summary">Summary</a>
       <a href="#references">References</a>
-    </div>
-  </nav>
-
-  <main class="article-shell">
-    <div class="breadcrumb">Home / Contemporary Western Gothic</div>
-    <h1 id="overview">Contemporary Western Gothic</h1>
-
-    <p>
-      Contemporary western gothic is a subgenre of the gothic that features typical frightening elements characteristic of the gothic within a modern-day context. Behind the dark symbols, unsettling atmospheres, and desolate settings, the contemporary gothic serves as a social critique, exploring topics such as mental health and oppression due to gender and race. By representing the more “mundane” horrors of the contemporary world, authors can use contemporary gothic literature as an instrument to overcome the taboo of certain societal conflicts often left unacknowledged.
-    </p>
-
-    <h2 id="contextualizing">Contextualizing the Contemporary Western Gothic</h2>
-    <p>
-      Gothic literature has been around for centuries, independently popping up across the globe due to the inevitable horrors present in the human world. Being such a ubiquitous genre, the gothic has even been referred to as a shape-shifter, continuously transforming to appeal to different audiences amid current social and cultural anxieties (Edwards, 2017). The gothic mode was first introduced into the US from popular gothic novels in Europe, which later inspired authors like Edgar Allen Poe to make “Americanizations” of earlier gothic texts (Hogle, 2013). Following World War II, signifying the beginning of the contemporary era, the US has entered the post-industrial era that is dependent on the advancement of digital technologies, later leading to the advent of the internet. Now, in an atmosphere of rampant globalization and having information accessible instantaneously, society is able to easily convey injustices spurred by contemporary events, which is regularly reflected in gothic novels.
-    </p>
-
-    <h2 id="characteristics">Characteristics of Contemporary Gothic Works</h2>
-
-    <figure>
-      <!-- Replace .media-placeholder with <img src="..." alt="Picture from the movie The Invisible Man (2020)." /> -->
-      <img src="images/invisibleMan.avif" alt="Picture from the movie The Invisible Man (2020)." />
-      <figcaption>Picture from the movie <em>The Invisible Man</em> (2020).</figcaption>
-    </figure>
-
-    <p>
-      The most apparent example of a shift in the gothic genre is the reconstruction of what is deemed horror to an element that instead is sustained by an atmosphere of terror. Instead of recurring monsters, fear can be shown emerging gradually through setting choice and subtle foreshadowing rather than strictly graphic violence. This can be shown through “The Abuser in the Machine: The Invisible Man (2020) as Modern Gothic” by Emily Zarka where Gothic shifts towards a fear of “a permeating, invisible sense of dread”, showing how horror is created through emotions or a product of setting (Zarka, 2024). This emphasis on internalized fear reflects ideas of contemporary western Gothic through the growing focus on psychological horror amid a growing awareness on mental health issues and personal experience being incorporated within the Gothic rather than external threats.
-    </p>
-
-    <p>
-      With the shift from external to internal fear, another characteristic of the Gothic is the use of violence as a reflection of guilt, trauma, and emotional disturbance. In Cormac McCarthy's <em>Blood Meridian</em> (McCarthy, 1985), extreme violence is shown throughout the book as a symbol for historical guilt of western expansion across the frontier. The normalized violence reflects the unresolved guilt of violence in the Frontier, which can be shown through Judge Holden where he praised violence by saying, “War is God.” This normalization of violence reflects contemporary western Gothic by demonstrating society's reflection of historical past, emerging from advancing technology that has made information easily accessible, by showing how the consequences of frontier expansion exhibit unresolved cultural guilt that continues to shape modern anxieties.
-    </p>
-
-    <div class="figure-grid">
-      <figure>
-        <img src="images/BloodMeridian.jpg" alt="Picture of the cover of Blood Meridian or The Evening Redness in the West by Cormac McCarthy." />
-        <figcaption>Cover of the book <em>Blood Meridian or The Evening Redness in the West</em> by Cormac McCarthy</figcaption>
-      </figure>
-
-      <figure>
-        <img src="images/Frankenstein.jpg" alt="Picture of the cover of Frankenstein by Mary Shelley." />
-        <figcaption>Cover of <em>Frankenstein</em> by Mary Shelley (1818 Edition).</figcaption>
-      </figure>
-    </div>
-
-    <p>
-      Rather than a literal monster within Gothic works, Contemporary Gothic uses the “monster” in the form of the embodiment of fear or trauma. In <em>The Invisible Man</em>, the monster is an abusive individual, which reflects how horror does not just come from an invisible figure, but rather shows the way abuse is ignored and is turned into an “invisible horror”. This is similarly linked with Mary Shelley's <em>Frankenstein</em> (2012), where fear is within human behavior rather than the literal monster. This shift in contemporary Gothic of the idea of a “monster” compared to a physical monster, reflects fears through the landscape that is shaped by social issues where media and digital communication can bring attention to harm or abuse.
-    </p>
-
-    <p>
-      Contemporary Gothic does not only locate fear within individuals; it also tends to have society critiqued as a whole. For example, when looking into her analysis of <em>Lovecraft Country</em>, Colleen Tripp shows how Gothic literature shows how systems like patriarchy and colonialism can influence lives, which critiques society by showing how unsettling or threatening society can feel for marginalized groups (Tripp, 2025). With more awareness surrounding these levels of inequalities from a historic perspective, information through continuous globalization illustrates how race, gender, and power have increasingly become sources of anxiety for many.
-    </p>
-
-    <figure>
-      <img src="images/LovecraftCountry.jpg" alt="Picture of the cover of Lovecraft Country by Matt Ruff." />
-      <figcaption>Cover of <em>Lovecraft Country</em> by Matt Ruff.</figcaption>
-    </figure>
-
-    <h2 id="social-critiques">The Gothic as a Means of Social Critiques</h2>
-
-    <p>
-      As noted, in recent years there has continued to be greater emphasis on advocacy for groups that have been either oppressed or marginalized and still face many challenges today. For example, movements such as “… the #MeToo movement following President Trump's first term helped produce a growing body of scholarship that critically examines how women are treated in 21st-century horror films and Gothic text.” Using social media, discussions between those with similar experiences and those who may not have known how common abuse against women was could occur. That is why genres, such as the contemporary Gothic, that often attempt to include a “horror” element have now opted to include these societal issues as their importance is now recognized.
-    </p>
-
-    <p>
-      For example, when looking at works such as <em>The Haunting of Hill House</em> (Flanagan, 2018), the main plot points revolve heavily on how the stigma that surrounds mental health/illness can stunt personal growth and end tragically if not addressed. The Netflix Television series follows a character named Nell Crain and her siblings into their adult life after having experienced their own mother's psychotic episode and death inside their childhood home which they called Hill House. They all lead completely different lives, and this story delves into how they each chose to deal with their own traumas.
-    </p>
-
-    <figure>
-      <iframe 
-        width="560" 
-        height="315" 
-        src="https://www.youtube.com/embed/Ce0RQq-rjPk" 
-        title="YouTube video player" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-      </iframe>
-      <figcaption>Clip from <em>The Haunting of Hill House</em> (Flanagan, 2018).</figcaption>
-    </figure>
-
-    <p>
-      In episode 5 of the miniseries, multiple scenes are shown of Nell experiencing night terrors, hallucinations, and at the very end, her death by suicide. Even though throughout the first few episodes Nell is believed to be taking a few steps forward from her traumas, as her therapist tells her, “[t]he problem is that you haven't confronted your past (Flanagan, 2018, 00:39:59) and goes on to ask her “How can a house, just a collection of bricks, wood, and glass… have that much power over people? (Flanagan, 2018, 00:40:17).” Even though Nell claims throughout the series that she is “better” and is slowly coming to terms with the horrific events that happened in the old Hill House, it is still evident that she does not believe there is something wrong and does her best to ignore the battles in her mind.
-    </p>
-
-    <div class="figure-grid">
-      <figure>
-        <img src="images/OliviaCrain.png" alt="Picture of the mother, Olivia Crain, with her children at Hill House." />
-        <figcaption>The mother, Olivia Crain with her children at Hill House</figcaption>
-      </figure>
-
-      <figure>
-        <img src="images/NellCrain.png" alt="Picture of Nell Crain on the verge of suicide after having gone back to Hill House." />
-        <figcaption>Nell Crain on the verge of suicide after having gone back to Hill House</figcaption>
-      </figure>
-    </div>
-
-    <p>
-      By using Gothic techniques, contemporary Gothic works aim to emphasize the consequences of ignorance and willful oblivion of those who pretend there is no wrong around them or themselves.
-    </p>
-
-    <h2 id="evolution">Evolution of the Gothic Mode</h2>
-
-    <p>
-      Notably, contemporary Gothic works often portray the monster or villain as a manifestation of a psychological conflict, reflecting deeper, more abstract issues. This trend began in the early 20th century with the rise of slasher films and psycho-thrillers. While some cultures consider mental health issues to be taboo, Western society prioritizes mental well-being through diagnosis and treatment. This is due to a cultural emphasis on individuality and autonomy. Psychological welfare is viewed as essential for day-to-day functioning, personal success, and self-actualization (Abramov &amp; Castro Peixoto, 2022). Over time, mental health portrayals have become less stigmatized and more sensitive to the complexities of lived experiences.
-    </p>
-
-    <figure>
-      <img src="images/JackTorrance.webp" alt="Picture of Jack Torrance from The Shining (1980)." />
-      <figcaption>Image of Jack Torrance from <em>The Shining</em> (1980)</figcaption>
-    </figure>
-
-    <p>
-      The role of mental illness in Gothic media began as a driving factor of evil. Stephen King's <em>The Shining</em> (1977) is a prime example of this phenomenon. This story follows Jack Torrance, a recovering alcoholic, as he is confronted with the supernatural forces of the Overlook hotel. The setting itself is meant to give rise to impending doom, as enclosed spaces like elevators and bedrooms, intended to cause claustrophobia, are prevalent in the film. In Dr. Muthukannan Arasumani and Dr. Sheeba A. Princess's analysis of <em>The Shining</em>, they break down Jack's descent into insanity as he resides in this hellish hotel (2021). The availability of alcohol and frequent violence eventually drive Jack to a mental breakdown in which he attempts to murder his wife and son. The Gothic setting of the hotel and trauma of Jack's past serve as a catalyst that manifests evil.
-    </p>
-
-    <p>
-      Mike Flanagans's <em>The Haunting of Hill House</em> exemplifies the role of mental illness as the contemporary Gothic genre has progressed to the modern day. The ominous Hill House provides a recurring Gothic setting, closely tied to the formative years of the family's childhood. As Nell Craine navigates through life, she copes with severe depression resulting from her traumatic upbringing. This atmosphere of darkness sets the tone for the series and highlights the way in which past trauma continues to shape her perception of reality.
-    </p>
-
-    <p>
-      The Gothic has always provided a space for the discovery of new fears. Derek Joseph Janidlo II provided much insight into the association of fear with the Gothic in his thesis, “Known Fear and the Contemporary Gothic On-Screen” (2025). As Western society continues to make strides in progressive media, the role of fear, both external and internal, has taken on a new meaning. Even as the setting shifts from a sinister castle to a menacing hotel, and the monster transforms from a power-hungry tyrant to the voices within one's own head, the Gothic framework continues to encourage reflection on darker human experiences.
-    </p>
-
-    <h2 id="hierarchies">Hierarchical Structures in Contemporary Western Gothic</h2>
-
-    <p>
-      From Bram Stoker's <em>Dracula</em> to more recent gothic works such as <em>Mexican Gothic</em> (2020) by Silvia Moreno-Garcia, the gothic mode has always had a fixation with the socioeconomic divides that define a society. Whether organized by race, gender, or class, the gothic often emphasizes societal disparities belonging to one or more of these categories. Even in the contemporary US, many authors have noted a prominent link between the gothic and race, resulting from the racial guilt spawning all the way from the Jim Crow Era (Edwards, 2017). Additionally, the system of capitalism has created a highly polarized society, separating communities based on a hierarchy dependent on wealth.
-    </p>
-
-    <div class="figure-grid">
-      <figure>
-        <img src="images/TheSecretHistory.jpg" alt="Picture of the cover of The Secret History by Donna Tartt (2003 edition)." />
-        <figcaption>Cover of <em>The Secret History</em> by Donna Tartt (2003 edition)</figcaption>
-      </figure>
-    </div>
-
-    <p>
-      Donna Tartt's <em>The Secret History</em>, for example, cautions the reader about how social status can provide individuals with a false sense of entitlement, leading to potentially lethal consequences. In the novel, a group of wealthy university students accidentally kill a Vermont farmer while reenacting an ancient Greek bacchanal. After the murder, a member of the group, Bunny, begins blackmailing his friends, exploiting their guilt so that Bunny can compensate for his insecurities regarding his lower economic position. Overcome with paranoia from Bunny's pestering, the group leader, Henry, hatches a plan to kill Bunny. After suspicion of Bunny's murder falls on the group, the novel ends with Henry committing suicide so that his friends may avoid the legal repercussions of the murders.
-    </p>
-
-    <p>
-      While all surviving characters ultimately are free of all responsibility regarding the three murders, the overbearing atmosphere of paranoia and suspense in <em>The Secret History</em> are characteristic elements of the contemporary gothic mode. From the group's lack of remorse towards a lowly farmer's murder, to Bunny's envy and overabundant financial greed, and finally Henry's decision to die instead of face legal ramifications, this novel consistently displays the destructive consequences of a world organized hierarchically by financial prowess. While this novel predominantly highlights a society stratified by economic differences, most gothic texts often include communities dictated by combinations of these trivial characteristics such as race, culture, and gender as well. In this sense, gothic novels serve as a reflection into our own world, exposing how social stratification from resulting political and social systems can breed violence, paranoia, and greed.
-    </p>
-
-    <h2 id="summary">Summary</h2>
-
-    <p>
-      With contemporary Gothic media, continuous change and adaptability to new social ideals and norms have allowed for growth within the genre and the introduction of new defining characteristics. Monsters are no longer exclusively external, and by using new fears as the monsters themselves, it allows the audience to better understand the themes behind contemporary Gothic works to grasp the reality people face. Symbolism through haunted settings, supernatural elements, and non-living objects can help with visualizing societal/cultural pressures, harmful societal structures like patriarchy, and stigmatism that still surround certain topics. By recognizing that the “monsters” seen in contemporary Gothic works represent social anxieties, it can become an empowering tool for many marginalized groups and provide a platform for a wide variety of expression.
-    </p>
-
-    <h2 id="references">References</h2>
-    <ul class="references-list">
-      <li>Abramov, D. M., &amp; Peixoto, P. C. (2022). Does contemporary Western culture play a role in mental disorders? <em>Frontiers in Psychiatry</em>, 13, 978860. <a href="https://doi.org/10.3389/fpsyt.2022.978860" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fpsyt.2022.978860</a></li>
-      <li>Arasumani M., &amp; Princess S. A. (2021). Psychological trauma in Stephen King's Novel <em>The Shining</em>: A study. <em>Journal of Language and Linguistic Studies</em>, 17(1), 675–679. <a href="https://www.jlls.org/index.php/jlls" target="_blank" rel="noopener noreferrer">https://www.jlls.org/index.php/jlls</a></li>
-      <li>Edwards, J. D. (2017). Contemporary American Gothic. In <em>The Cambridge Companion to American Gothic</em>. Cambridge University Press (pp. 71–82). <a href="https://doi.org/10.1017/9781316337998.006" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/9781316337998.006</a></li>
-      <li>Flanagan, M. (Executive Producer). (2018). <em>The Haunting of Hill House</em> [TV series]. Netflix.</li>
-      <li>Hogle, J. E. (2013). The progress of theory and the study of the American gothic. In C. L. Crow (Ed.), <em>A companion to American gothic</em> (pp. 27–43). John Wiley &amp; Sons.</li>
-      <li>Janidlo, D. J., II. (2025). <em>Known Fear and the Contemporary Gothic On-Screen</em> [Master's thesis, Texas A&amp;M University].</li>
-      <li>King, S. (1977). <em>The Shining</em>. Doubleday.</li>
-      <li>McCarthy, C. (1992). <em>Blood meridian, or the evening redness in the West</em>. Vintage International.</li>
-      <li>Moreno-Garcia, S. (2020). <em>Mexican Gothic</em>. Del Rey.</li>
-      <li>Shelley, M. (2012). <em>Frankenstein</em> (J. P. Hunter, Ed.; 2nd Norton critical ed.). W.W. Norton.</li>
-      <li>Tartt, D. (2004). <em>The secret history</em> (2nd ed.). Vintage Contemporaries. (Original work published 1992).</li>
-      <li>Tripp, C. (2025). “If I ain't a man anymore, how's that different from just being dead?”: The postfeminist Gothic in <em>Lovecraft Country</em>. <em>Humanities</em>, 14(3), 48. <a href="https://doi.org/10.3390/h14030048" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/h14030048</a></li>
-      <li>Zarka, E. (2024). The abuser in the machine: <em>The Invisible Man</em> (2020) as modern Gothic horror. <em>Humanities</em>, 13(6), 174. <a href="https://doi.org/10.3390/h13060174" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/h13060174</a></li>
-    </ul>
-  </main>
+    </aside>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -437,6 +611,21 @@
       <div>&copy; 2026 Georgia Institute of Technology</div>
     </div>
   </footer>
+
+  <script>
+    const links = document.querySelectorAll('.sidebar a');
+    const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
 
 </body>
 </html>
